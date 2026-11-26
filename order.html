@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order Bedsheets | Labisco Bed &amp; Windows Fashion</title>
+<meta name="description" content="Choose your Labisco bedsheet design, set and size, see your total and send your order on WhatsApp.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="order">
+<div id="site-header"></div>
+<main class="section"><div class="wrap">
+  <div class="head"><span class="kicker">Order bedsheets</span><h2>Build your order</h2><p class="lead">Pick a design, choose a set and bed size, then add it to your order. Send it to us on WhatsApp in one tap. For curtains, use the <a href="curtains.html">curtain estimator</a>.</p></div>
+  <div class="order">
+    <div class="grid" style="gap:18px">
+      <div><h3 style="margin-bottom:10px">1. Choose a design</h3><div class="picker" id="picker"></div></div>
+      <div class="addbox">
+        <h3>2. Choose set, size and quantity</h3>
+        <div><span class="hint">Set</span><div class="seg" id="setSeg"></div></div>
+        <div><span class="hint">Bed size</span><div class="seg" id="sizeSeg"></div></div>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+          <div class="qty"><button type="button" id="qMinus" aria-label="One less">−</button><output id="qOut" aria-label="Quantity">1</output><button type="button" id="qPlus" aria-label="One more">+</button></div>
+          <span id="linePrice" style="font-weight:600;color:var(--navy)"></span>
+          <button class="btn btn-navy" type="button" id="addBtn">Add to order</button>
+        </div>
+        <p class="err" id="addErr"></p>
+      </div>
+      <form class="grid g2 addbox" id="details" onsubmit="return false" style="gap:14px">
+        <h3 style="grid-column:1/-1">3. Your details</h3>
+        <label class="f">Your name<input class="in" id="oname" autocomplete="name" required></label>
+        <label class="f">WhatsApp number<input class="in" id="ophone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label class="f">Delivery or pick-up<select class="in" id="omode"><option>Delivery</option><option>Pick-up at the shop</option></select></label>
+        <label class="f">Preferred day<input class="in" id="odate" type="date"></label>
+        <label class="f" style="grid-column:1/-1">Delivery area / Ghana Post GPS address<input class="in" id="oarea" placeholder="e.g. Lashibi, Community 18, GT-xxx-xxxx"></label>
+        <label class="f">Payment<select class="in" id="opay"><option>Mobile Money</option><option>Cash on delivery</option><option>Pay at the shop</option></select></label>
+        <label class="f">How did you hear about us?<select class="in" id="osrc"><option>WhatsApp status</option><option>Friend or family</option><option>Instagram / TikTok / Facebook</option><option>Walked past the shop</option><option>Other</option></select></label>
+      </form>
+    </div>
+    <aside class="summary" aria-live="polite">
+      <h3>Your order</h3>
+      <div id="lines" class="grid" style="gap:8px"></div>
+      <div class="row" style="align-items:baseline;border-top:1px solid var(--line);padding-top:10px"><span>Total</span><span class="total" id="tot">GH₵0</span></div>
+      <button class="btn btn-wa" id="send" type="button">Send order on WhatsApp</button>
+      <a class="btn btn-line" id="formLink" href="#" target="_blank" rel="noopener" hidden>Or use the online order form</a>
+      <p class="hint">We confirm stock, delivery fee and payment details on WhatsApp. Your details are used only for this order (Act 843).</p>
+      <p class="err" id="err"></p>
+    </aside>
+  </div>
+</div></main>
+<div id="site-footer"></div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script src="order.js"></script>
+</body>
+</html>

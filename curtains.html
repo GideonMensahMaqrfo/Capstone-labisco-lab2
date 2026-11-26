@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Curtain Estimator | Labisco Bed &amp; Windows Fashion</title>
+<meta name="description" content="Enter your window sizes, choose fabric and style, and get an instant curtain estimate from Labisco. Book a free measuring visit on WhatsApp.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="curtains">
+<div id="site-header"></div>
+<main class="section"><div class="wrap">
+  <div class="head"><span class="kicker">Curtain estimator</span><h2>How much will my curtains cost?</h2><p class="lead">Measure each window, choose your fabric and style, and see an estimate straight away. Then book a free measuring visit on WhatsApp. We confirm the final price after measuring.</p></div>
+  <div class="order">
+    <div class="grid" style="gap:18px">
+      <div class="addbox">
+        <h3>1. Your windows</h3>
+        <div class="diagram">📏 <b>How to measure:</b> width = the width of the window frame; height (drop) = from where the rod will go down to where the curtain should end (window sill or floor). Use centimetres. Not sure? Give your best guess. We measure for you.</div>
+        <div id="wins" class="grid" style="gap:10px"></div>
+        <button class="btn btn-line btn-sm" type="button" id="addWin" style="justify-self:start">+ Add another window</button>
+      </div>
+      <div class="addbox">
+        <h3>2. Fabric</h3>
+        <div class="fabpick" id="fabSeg"></div>
+        <p class="hint" id="fabNote"></p>
+        <h3>3. Style</h3>
+        <div class="seg" id="styleSeg"></div>
+        <h3>4. Extras</h3>
+        <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="rails" checked> Curtain rods / rails</label>
+        <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="install" checked> Installation by Labisco</label>
+      </div>
+      <form class="grid g2 addbox" onsubmit="return false" style="gap:14px">
+        <h3 style="grid-column:1/-1">5. Book your free measuring visit</h3>
+        <label class="f">Your name<input class="in" id="cname" autocomplete="name"></label>
+        <label class="f">WhatsApp number<input class="in" id="cphone" type="tel" inputmode="tel" autocomplete="tel"></label>
+        <label class="f">Area / Ghana Post GPS address<input class="in" id="carea" placeholder="e.g. Sakumono, GT-xxx-xxxx"></label>
+        <label class="f">Preferred visit day<input class="in" id="cdate" type="date"></label>
+        <label class="f" style="grid-column:1/-1">Room(s)<input class="in" id="croom" placeholder="e.g. Living room and master bedroom"></label>
+      </form>
+    </div>
+    <aside class="summary" aria-live="polite">
+      <h3>Your estimate</h3>
+      <div class="break" id="perWin"></div>
+      <div class="break" style="border-top:1px solid var(--line);padding-top:10px">
+        <div class="row"><span>Fabric</span><span id="eFab"></span></div>
+        <div class="row"><span>Sewing</span><span id="eSew"></span></div>
+        <div class="row" id="rRail"><span>Rods / rails</span><span id="eRail"></span></div>
+        <div class="row" id="rInst"><span>Installation</span><span id="eInst"></span></div>
+        <div class="row"><span>Measuring visit</span><span id="eMeas"></span></div>
+      </div>
+      <div class="row" style="align-items:baseline;border-top:1px solid var(--line);padding-top:10px"><span>Estimated total</span><span class="total" id="eTot"></span></div>
+      <div class="deposit" id="eDep"></div>
+      <button class="btn btn-wa" type="button" id="book">Book measuring on WhatsApp</button>
+      <p class="hint">This is an estimate. The final price is confirmed after we measure. Your details are used only for this request (Act 843).</p>
+      <p class="err" id="cerr"></p>
+    </aside>
+  </div>
+</div></main>
+<div id="site-footer"></div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script src="curtains.js"></script>
+</body>
+</html>

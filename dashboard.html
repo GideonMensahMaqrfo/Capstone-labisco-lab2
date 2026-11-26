@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Owner Dashboard | Labisco</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:2px;border-top:4px solid var(--navy)}
+  .kpi .l{font-size:13px;color:var(--muted);font-weight:500}
+  .kpi .v{font-family:var(--serif);font-weight:700;font-size:32px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.2}
+  .kpi .s{font-size:13px}
+  .kpi.good{border-top-color:var(--ok)} .kpi.bad{border-top-color:var(--warn)}
+  .up{color:var(--ok);font-weight:600} .down{color:var(--warn);font-weight:600}
+  .tgt{font-size:12px;color:var(--muted)}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px;min-width:0;align-content:start}
+  .charts{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+  .cbox{position:relative;height:260px}
+  table.d{width:100%;border-collapse:collapse;font-size:14px}
+  table.d th,table.d td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.d th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  table.d td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .late{color:var(--warn);font-weight:600}
+  .sample{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:14px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;justify-content:space-between}
+  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="dash">
+<div id="site-header"></div>
+<main class="section"><div class="wrap" style="display:grid;gap:18px">
+  <div class="bar"><div class="head" style="margin:0"><span class="kicker">Owner dashboard</span><h2>How is Labisco doing?</h2></div>
+    <div style="display:flex;gap:10px;align-items:center"><span class="hint" id="updated"></span><button class="btn btn-line btn-sm" id="reload" type="button">Refresh</button></div></div>
+  <div class="sample" id="sampleNote" hidden><b>Sample data.</b> These figures are examples to show how the dashboard works. Connect the Google Sheet (see README) to show real orders.</div>
+  <div class="kpis" id="kpis"></div>
+  <div class="charts">
+    <div class="panel"><h3>Sales per day (last 14 days)</h3><div class="cbox"><canvas id="cSales" aria-label="Sales per day, bedsheets and curtains"></canvas></div></div>
+    <div class="panel"><h3>Best-selling bedsheet designs (30 days)</h3><div class="cbox"><canvas id="cDesigns" aria-label="Sets sold by design"></canvas></div></div>
+  </div>
+  <div class="charts">
+    <div class="panel"><h3>Jobs due in the next 7 days and overdue</h3><div style="overflow-x:auto"><table class="d"><thead><tr><th>Due</th><th>Order</th><th>Customer · area</th><th>Status</th><th class="n">Balance</th></tr></thead><tbody id="jobs"></tbody></table></div></div>
+    <div class="panel"><h3>Customers who still owe</h3><div style="overflow-x:auto"><table class="d"><thead><tr><th>Order</th><th>Customer</th><th class="n">Balance</th></tr></thead><tbody id="owe"></tbody></table></div></div>
+  </div>
+</div></main>
+<div id="site-footer"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
